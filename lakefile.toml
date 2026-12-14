@@ -250,5 +250,11 @@ globs = ["GryffStar.+"]
 name = "net-replay"
 root = "GooseLang.Ext.Net.Replay"
 
+# The axiom audit (Audit/NoGoSemantics.lean, Audit/BuggyProgramRobust.lean): not a default target, and
+# nothing imports it. `lake build Audit` checks it.
+[[lean_lib]]
+name = "Audit"
+globs = ["Audit.+"]
+
 [leanOptions]
 linter.unusedSectionVars = false

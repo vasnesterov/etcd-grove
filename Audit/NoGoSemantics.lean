@@ -5,7 +5,7 @@ Checked at etcd-grove `ed7284d32e` (branch `lean`, 2026-12-14), Perennial `f90ea
 
     lake build Proof.github_com.mit_pdos.etcd_grove.examples.k8s.dist.TopLevelRobustness \
                Proof.github_com.mit_pdos.etcd_grove.examples.etcd.dist.TopLevelRobustness
-    lake env lean Audit/NoGoSemantics.lean
+    lake build Audit          # this file and Audit/BuggyProgramRobust.lean (a Lake library, not a default target)
 
 What is proved (see the `#print axioms` at the end; each uses Lean's three axioms and ONE project axiom):
 
@@ -15,6 +15,8 @@ What is proved (see the `#print axioms` at the end; each uses Lean's three axiom
 * `k8s_spec_vacuous : k8s_dist.k8s_robust_nocrash.spec` (the statement of `k8s_safe_nocrash`) and
   `etcd_spec_vacuous : etcd_dist.etcd_robust_nocrash.spec` (the statement of `etcd_safe_nocrash`), each in three
   lines from the above, without the verification.
+
+A small example of the consequence, a program that panics proved robust, is `Audit/BuggyProgramRobust.lean`.
 
 What is NOT proved: a closed `False`. That would also need an inhabitant of `go.Semantics`, and none is
 constructed here or anywhere in etcd-grove or Perennial.
