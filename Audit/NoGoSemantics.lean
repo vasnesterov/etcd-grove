@@ -1863,6 +1863,15 @@ theorem no_go_semantics_grpclog :
     github_com.mit_pdos.perennial.goose.model.strings.decoderune, go.panic, google_golang_org.grpc.grpclog.init.«0»]; decide)
     (fun {hG} {sem} => google_golang_org.grpc.grpclog.initFuncsOk (hG := hG) (sem := sem) _ List.mem_cons_self) L S
 
+/--
+info: 'Perennial.Attack.no_go_semantics_grpclog' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ google_golang_org.grpc.grpclog.initFuncsOk]
+-/
+#guard_msgs in
+#print axioms no_go_semantics_grpclog
+
 end k8s_more
 
 end Perennial.Attack
